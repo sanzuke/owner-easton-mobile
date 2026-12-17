@@ -77,7 +77,10 @@ class _UnitPickerFieldState extends ConsumerState<UnitPickerField> {
             errorText: widget.errorText,
           ),
         ),
-        if (_showResults) _UnitResultsPanel(query: _query, onSelected: _select),
+        // TextFieldTapRegion: ketukan/klik pada daftar dihitung "di dalam" kolom, sehingga kolom tidak
+        // kehilangan fokus (dan daftar tidak tertutup) sebelum opsi terpilih. Tanpa ini, klik mouse di
+        // web/desktop/tablet ber-mouse menutup daftar lebih dulu dan unit tidak pernah terpilih.
+        if (_showResults) TextFieldTapRegion(child: _UnitResultsPanel(query: _query, onSelected: _select)),
       ],
     );
   }
