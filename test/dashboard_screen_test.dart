@@ -60,7 +60,7 @@ Future<void> _pasang(
 void main() {
   final belumLunas = TagihanTerbaru(idBilling: 7, jatuhTempo: DateTime(2031, 8, 10), total: 1250000, lunas: false);
 
-  testWidgets('Nyaman: sapaan Bapak, unit, tagihan, tombol bayar dan 6 kartu fitur', (tester) async {
+  testWidgets('Nyaman: sapaan Bapak, unit, tagihan, tombol lihat tagihan dan 6 kartu fitur', (tester) async {
     await _pasang(tester, _ringkasan(lahir: DateTime(1960, 5, 2), tagihan: belumLunas));
 
     expect(find.text('Selamat Pagi'), findsOneWidget);
@@ -69,8 +69,8 @@ void main() {
     expect(find.text('Rp1.250.000'), findsOneWidget);
     expect(find.text('Belum Lunas'), findsOneWidget);
     expect(find.text('Jatuh tempo 10 Agustus 2031'), findsOneWidget);
-    expect(find.text('Bayar Sekarang'), findsOneWidget);
-    for (final f in ['Tagihan', 'Riwayat Pembayaran', 'Cetak Invoice', 'Info PBB', 'Hubungi Pengelola', 'Pengaturan Tampilan']) {
+    expect(find.text('Lihat Tagihan'), findsOneWidget);
+    for (final f in ['Tagihan', 'Riwayat Pembayaran', 'Pemakaian Air', 'Info PBB', 'Hubungi Pengelola', 'Pengaturan Tampilan']) {
       expect(find.text(f), findsOneWidget, reason: f);
     }
   });
@@ -92,20 +92,20 @@ void main() {
     expect(find.text('Riwayat Pembayaran'), findsOneWidget);
   });
 
-  testWidgets('tagihan lunas: tanpa tombol bayar, ada pesan lunas', (tester) async {
+  testWidgets('tagihan lunas: tanpa tombol lihat tagihan, ada pesan lunas', (tester) async {
     final lunas = TagihanTerbaru(idBilling: 7, jatuhTempo: DateTime(2031, 8, 10), total: 0, lunas: true);
     await _pasang(tester, _ringkasan(lahir: DateTime(1960, 1, 1), tagihan: lunas));
 
-    expect(find.text('Bayar Sekarang'), findsNothing);
+    expect(find.text('Lihat Tagihan'), findsNothing);
     expect(find.text('Lunas'), findsOneWidget);
     expect(find.text('Lunas — terima kasih'), findsOneWidget);
   });
 
-  testWidgets('belum ada invoice: tidak ada badge maupun tombol bayar', (tester) async {
+  testWidgets('belum ada invoice: tidak ada badge maupun tombol lihat tagihan', (tester) async {
     await _pasang(tester, _ringkasan(lahir: DateTime(1960, 1, 1)));
 
     expect(find.text('Belum ada tagihan'), findsOneWidget);
-    expect(find.text('Bayar Sekarang'), findsNothing);
+    expect(find.text('Lihat Tagihan'), findsNothing);
     expect(find.text('Belum Lunas'), findsNothing);
   });
 

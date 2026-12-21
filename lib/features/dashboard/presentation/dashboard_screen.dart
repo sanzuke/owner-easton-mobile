@@ -7,15 +7,16 @@ import '../../../app/shell_provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/tampilan.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../core/widgets/coming_soon_screen.dart';
 import '../../acara/application/acara_providers.dart';
 import '../../acara/presentation/acara_screen.dart';
 import '../../notifikasi/application/notifikasi_providers.dart';
 import '../../notifikasi/presentation/notifikasi_screen.dart';
 import '../../p3srs/application/p3srs_providers.dart';
 import '../../p3srs/presentation/berita_beranda.dart';
+import '../../pbb/presentation/pbb_screen.dart';
 import '../../pembayaran/presentation/pembayaran_screen.dart';
 import '../../tagihan/presentation/tagihan_detail_screen.dart';
+import '../../utility/presentation/utility_screen.dart';
 import '../application/dashboard_providers.dart';
 import '../application/tampilan_providers.dart';
 import '../data/dashboard_repository.dart';
@@ -362,8 +363,8 @@ class _BillCard extends StatelessWidget {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => TagihanDetailScreen(id: t.idBilling.toString())),
                 ),
-                icon: Icon(Icons.credit_card, size: p.modern ? 17 : 20),
-                label: const Text('Bayar Sekarang'),
+                icon: Icon(Icons.receipt_long_outlined, size: p.modern ? 17 : 20),
+                label: const Text('Lihat Tagihan'),
               ),
             ),
           ],
@@ -521,8 +522,8 @@ class _FeatureGrid extends ConsumerWidget {
       _Fitur(Icons.receipt_long_outlined, 'Tagihan', () => ref.read(shellTabProvider.notifier).state = 1, pip: belumLunas),
       _Fitur(Icons.insights_outlined, p.modern ? 'Riwayat Bayar' : 'Riwayat Pembayaran',
           () => _buka(context, const PembayaranScreen())),
-      _Fitur(Icons.print_outlined, 'Cetak Invoice', () => _buka(context, const ComingSoonScreen(title: 'Cetak Invoice'))),
-      _Fitur(Icons.description_outlined, 'Info PBB', () => _buka(context, const ComingSoonScreen(title: 'PBB'))),
+      _Fitur(Icons.water_drop_outlined, 'Pemakaian Air', () => _buka(context, const UtilityScreen())),
+      _Fitur(Icons.description_outlined, 'Info PBB', () => _buka(context, const PbbScreen())),
       _Fitur(Icons.call_outlined, 'Hubungi Pengelola', () => hubungiPengelola(context)),
       _Fitur(Icons.tune_rounded, p.modern ? 'Tampilan' : 'Pengaturan Tampilan', () => _buka(context, const TampilanScreen())),
     ];
