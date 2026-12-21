@@ -44,6 +44,11 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Kunci tanda tangan rilis Play Store (rahasia, jangan commit; simpan cadangan di tempat aman)
+/key.properties
+/*.jks
+/*.keystore
+
 # Environment & Firebase config (rahasia per environment, jangan commit) —
 # lihat .env.example untuk template.
 .env

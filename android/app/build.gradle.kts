@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -32,11 +34,29 @@ android {
         versionName = flutter.versionName
     }
 
+    // Kunci upload Play Store. key.properties + upload-keystore.jks ada di root proyek (di luar git,
+    // lihat .gitignore). Tanpa key.properties (mis. clone baru) release ditandatangani kunci debug
+    // supaya `flutter run --release` tetap jalan, TAPI hasilnya tidak boleh diunggah ke Play Store.
+    val keyProps = Properties().apply {
+        val f = rootProject.file("../key.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    val punyaKunciRilis = keyProps.getProperty("storeFile") != null
+
+    signingConfigs {
+        if (punyaKunciRilis) {
+            create("rilis") {
+                storeFile = rootProject.file("../" + keyProps.getProperty("storeFile"))
+                storePassword = keyProps.getProperty("storePassword")
+                keyAlias = keyProps.getProperty("keyAlias")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (punyaKunciRilis) "rilis" else "debug")
         }
     }
 }
